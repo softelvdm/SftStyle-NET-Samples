@@ -21,6 +21,13 @@ Public Class Form1
         ShowSliders()
     End Sub
 
+    ' Windows Forms scales a ListView with its form, but not the widths of its columns.
+    Private Sub Form1_DpiChanged(ByVal sender As Object, ByVal e As DpiChangedEventArgs) Handles Me.DpiChanged
+        For Each column As ColumnHeader In ListOrders.Columns
+            column.Width = CInt(Math.Round(column.Width * e.DeviceDpiNew / CSng(e.DeviceDpiOld)))
+        Next
+    End Sub
+
     Private Sub FillCombo(ByVal combo As ComboBox, ByVal enumType As Type, ByVal current As Object)
         For Each value As Object In [Enum].GetValues(enumType)
             combo.Items.Add(value)

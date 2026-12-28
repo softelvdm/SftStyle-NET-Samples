@@ -7,6 +7,18 @@ Public Class Form1
     Private strLastEvent As String = ""
     Private fLastEventDup As Boolean = False
 
+    ' Windows Forms scales a ListView with its form, but not the widths of its columns.
+    Private Sub Form1_DpiChanged(ByVal sender As Object, ByVal e As DpiChangedEventArgs) Handles Me.DpiChanged
+        For Each column As ColumnHeader In ListView1.Columns
+            column.Width = CInt(Math.Round(column.Width * e.DeviceDpiNew / CSng(e.DeviceDpiOld)))
+        Next
+    End Sub
+
+    ' Windows Forms gives a ListView its new font without drawing it again.
+    Private Sub ListView1_DpiChangedAfterParent(ByVal sender As Object, ByVal e As EventArgs) Handles ListView1.DpiChangedAfterParent
+        ListView1.Invalidate(True)
+    End Sub
+
     ' This is a small helper routine to show all properties and fields of an object
     Private Sub DumpValues(ByVal title As String, ByVal o As Object)
 

@@ -10,6 +10,19 @@ namespace EventViewer {
     public partial class Form1 : Form {
         public Form1() {
             InitializeComponent();
+            DpiChanged += Form1_DpiChanged;
+            listView1.DpiChangedAfterParent += listView1_DpiChangedAfterParent;
+        }
+
+        // Windows Forms scales a ListView with its form, but not the widths of its columns.
+        private void Form1_DpiChanged(object sender, DpiChangedEventArgs e) {
+            foreach (ColumnHeader column in listView1.Columns)
+                column.Width = (int)Math.Round(column.Width * e.DeviceDpiNew / (float)e.DeviceDpiOld);
+        }
+
+        // Windows Forms gives a ListView its new font without drawing it again.
+        private void listView1_DpiChangedAfterParent(object sender, EventArgs e) {
+            listView1.Invalidate(true);
         }
 
         private string strLastEvent = "";

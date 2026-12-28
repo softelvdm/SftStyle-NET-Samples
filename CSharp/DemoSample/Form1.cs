@@ -9,6 +9,7 @@ namespace DemoSample {
 
         public Form1() {
             InitializeComponent();
+            DpiChanged += Form1_DpiChanged;
 
             comboCity.Items.AddRange(new object[] { "Orlando", "Ocala", "Oviedo", "Tampa", "Miami" });
             comboCity.SelectedIndex = 0;
@@ -23,6 +24,12 @@ namespace DemoSample {
             FillCombo(comboLook, typeof(SliderLookEnum), sliderVolume.Look);
             ShowState();
             ShowSliders();
+        }
+
+        // Windows Forms scales a ListView with its form, but not the widths of its columns.
+        private void Form1_DpiChanged(object sender, DpiChangedEventArgs e) {
+            foreach (ColumnHeader column in listOrders.Columns)
+                column.Width = (int)Math.Round(column.Width * e.DeviceDpiNew / (float)e.DeviceDpiOld);
         }
 
         private void FillCombo(ComboBox combo, Type enumType, object current) {
