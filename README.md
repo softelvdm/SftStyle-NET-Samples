@@ -10,7 +10,7 @@ C# and VB.NET sample projects for **SftStyle/NET 3.0**, which shows the forms of
 
 - One `SftStyle` component on the main form styles every form of the application, those that are open and those created later
 - Dark mode and high contrast Off, On or following the Windows settings, with open forms switching when the Windows setting changes
-- Colors the application set itself stay; system colors are translated, and a switch back to light restores every color
+- Colors the application set itself stay. System colors are translated, and a switch back to light restores every color
 - Title bars, menus, tool strips, scroll bars and the standard Windows Forms controls in dark colors, on the .NET Framework as well as on .NET 10
 - `SftMessageBox` with every overload of the Windows Forms MessageBox, so a message box changes by its class name
 - `SftTaskDialog` with the classes and members of the Windows Forms TaskDialog, also on the .NET Framework
@@ -31,7 +31,7 @@ The documentation's [Samples](https://softelvdm.com/Documentation/SftStyle%20NET
 
 ## Building the samples
 
-1. Install SftStyle/NET from the [product page](https://softelvdm.com/Store/Product-Detail/Name/SftStyle%20NET%203%200?ProductId=3142); the free trial works. Setup installs the component in `C:\Program Files (x86)\Softelvdm\SftStyle NET 3.0\Bin`, where the sample projects look for it.
+1. Install SftStyle/NET from the [product page](https://softelvdm.com/Store/Product-Detail/Name/SftStyle%20NET%203%200?ProductId=3142). The free trial works. Setup installs the component in `C:\Program Files (x86)\Softelvdm\SftStyle NET 3.0\Bin`, where the sample projects look for it.
 2. Open a sample's `.sln` file in Visual Studio and run it.
 
 If SftStyle/NET is installed in another folder, set the `SftStyleNETBin` environment variable to its `Bin` folder, or change the default in `Directory.Build.props`.
